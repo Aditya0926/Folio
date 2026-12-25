@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio · Invoice desk</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="lib/tesseract.min.js"></script><script type="module" src="app.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><img alt="" src="mark.svg" width="36" height="36">Folio</div>
+<nav><button id="workspace" aria-current="page">Workspace</button><button id="records">Saved invoices <span id="count">0</span></button></nav>
+<div class="row privacy"><i data-i="ShieldCheck"></i> Local processing</div>
+<button id="help" class="icon" aria-label="Help"><i data-i="Info"></i></button>
+</div></header>
+<main class="wrap">
+<div id="notice" role="status" hidden></div>
+<section id="home">
+<div class="intro"><h1>Invoice workspace</h1><p>Extract the details, review the numbers and save an Excel-ready record.</p></div>
+<div class="hero">
+<div class="upload" id="drop"><div class="stack"><div></div><div></div><i data-i="ScanLine"></i></div>
+<h2>Drop an invoice here</h2>
+<p>PDF, JPG or PNG · Up to 10 MB and 5 pages</p>
+<button class="primary" id="upload"><i data-i="Upload"></i>Choose invoice</button>
+<input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden>
+</div>
+<aside><div class="art" aria-hidden="true"><div class="paper"><div class="row"><span class="circle"></span><b>INVOICE</b></div><hr><div class="lines"></div><div class="lines half"></div><div class="lines"></div><div class="sum">₹14,160.00</div></div><div class="stamp"><i data-i="Check"></i></div></div>
+<h2>Try a sample</h2><p>See how Folio reads a digital invoice or a scanned copy.</p>
+<button class="demo" id="sample"><i data-i="FileText"></i>Sample PDF<i data-i="ArrowRight"></i></button>
+<button class="demo" id="scan"><i data-i="Image"></i>Scanned invoice<i data-i="ArrowRight"></i></button>
+</aside></div>
+<div class="row title"><h2>Recently saved</h2><button class="link" id="viewAll">View all<i data-i="ArrowRight"></i></button></div>
+<div id="recent" class="panel"></div>
+</section>
+<section id="progress" hidden><div class="panel busy"><div class="spin"></div><h2 id="stage" role="status">Reading invoice</h2><p id="reading"></p><button id="cancel">Cancel</button></div></section>
+<section id="review" hidden>
+<div class="row title"><h1>Review invoice</h1><button id="discard"><i data-i="X"></i>Discard</button></div>
+<div class="split">
+<div class="panel preview"><div class="row tools"><b id="filename"></b><button id="prev" class="icon" aria-label="Previous page"><i data-i="ChevronLeft"></i></button><span id="page"></span><button id="next" class="icon" aria-label="Next page"><i data-i="ChevronRight"></i></button><button id="zoom" class="icon" aria-label="Toggle zoom"><i data-i="ZoomIn"></i></button></div>
+<div id="preview"></div>
+<details><summary>Extracted text</summary><pre id="raw"></pre></details>
+</div>
+<form id="form" class="panel">
+<div class="row"><h2>Invoice details</h2><span id="method" class="pill"></span></div>
+<p id="guidance">Check each suggestion against the original. Numeric dates use day first.</p>
+<div class="grid">
+<label class="full">Vendor<input name="vendor" required maxlength="120"></label>
+<label>Invoice number<input name="number" required maxlength="64"></label>
+<label>Invoice date<input type="date" min="1900-01-01" max="9999-12-31" name="date" required></label>
+<label>Currency<select name="currency" required><option value="">Select currency</option><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+<label>GSTIN <small>optional</small><input name="gst" maxlength="15" pattern="[a-zA-Z0-9]{15}" title="15 letters or digits"></label>
+<label>Subtotal <small>optional</small><input name="subtotal" inputmode="decimal"></label>
+<label>Tax <small>optional</small><input name="tax" inputmode="decimal"></label>
+<label class="full">Invoice total<input name="total" inputmode="decimal" required></label>
+</div>
+<div id="math" role="status"></div>
+<label class="row agree"><input type="checkbox" name="verified" required>I checked these details against the invoice.</label>
+<div id="formError" role="alert"></div>
+<button class="primary save"><i data-i="Check"></i>Save invoice</button>
+</form></div></section>
+<section id="library" hidden>
+<div class="row title"><h1>Saved invoices</h1><div class="row"><button id="export"><i data-i="Download"></i>Export Excel</button><button id="add" class="primary"><i data-i="Plus"></i>New invoice</button></div></div>
+<label class="row find"><i data-i="Search"></i><input type="search" id="search" placeholder="Search vendor, invoice number or filename" aria-label="Search invoices"></label>
+<div id="matches"></div><div id="list" class="panel"></div>
+</section>
+<footer><i data-i="Laptop"></i>Saved records stay in this browser on this device. Export a backup before clearing browser data.</footer>
+</main>
+<dialog id="guide"><div class="row title"><h2>Using Folio</h2><button class="icon" id="close" aria-label="Close help"><i data-i="X"></i></button></div>
+<p>Choose one English invoice per file. Folio reads text PDFs directly and uses local OCR for scans. Clear, upright documents work best.</p>
+<p>Review the fields, especially dates and totals. A mismatch may reflect discounts, shipping or rounding. Only approve values you verified. This tool does not verify tax compliance.</p>
+<p>Saved invoices contain the fields and source filename. The original file stays with you. Export downloads the currently filtered records as an Excel workbook.</p>
+<p>Use the same browser and address to retrieve records. They are not encrypted by Folio. Avoid shared devices and use test data when demonstrating the app.</p></dialog>
+</body></html>
